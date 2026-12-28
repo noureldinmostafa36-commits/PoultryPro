@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>676</width>
+    <height>531</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QGridLayout" name="gridLayout_5">
+    <item row="0" column="0">
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="styleSheet">
+       <string notr="true">/* تنسيق النافذة والتبويبات */
+QMainWindow {
+    background-color: #f5f5f5; /* لون خلفية مريح */
+}
+
+QTabWidget::pane { 
+    border: 1px solid #d7d7d7;
+    background: white;
+}
+
+QTabBar::tab {
+    background: #e1e1e1;
+    padding: 10px 20px;
+    margin-right: 2px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+QTabBar::tab:selected {
+    background: #27ae60; /* اللون الأخضر اللي كنت مستخدمه */
+    color: white;
+    font-weight: bold;
+}
+
+/* تنسيق خانات الإدخال */
+QDoubleSpinBox, QSpinBox, QLineEdit {
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 5px;
+    background: white;
+    selection-background-color: #2ecc71;
+}
+
+/* تنسيق الأزرار (Buttons) */
+QPushButton {
+    background-color: #2ecc71;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 10px;
+}
+
+/* تأثير عند مرور الماوس على الزرار */
+QPushButton:hover {
+    background-color: #27ae60;
+}
+
+/* تأثير عند الضغط على الزرار */
+QPushButton:pressed {
+    background-color: #1e8449;
+}
+
+/* تنسيق العناوين (Labels) */
+QLabel {
+    color: #2c3e50;
+    font-size: 13px;
+    font-weight: 500;
+}</string>
+      </property>
+      <property name="currentIndex">
+       <number>4</number>
+      </property>
+      <widget class="QWidget" name="tab">
+       <attribute name="title">
+        <string>اعداد المزرعة</string>
+       </attribute>
+       <layout class="QGridLayout" name="gridLayout">
+        <item row="0" column="1">
+         <widget class="QLabel" name="lbl_rent">
+          <property name="text">
+           <string>ايجار المزرعة</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QDoubleSpinBox" name="input_operating_costs">
+          <property name="maximum">
+           <double>99990000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QLabel" name="lbl_total_chicks">
+          <property name="text">
+           <string>عداد الكتاكيت</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLabel" name="lbl_chick_price">
+          <property name="text">
+           <string>سعر الكتكوت</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QDoubleSpinBox" name="input_chick_price">
+          <property name="maximum">
+           <double>99990000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="0">
+         <widget class="QDoubleSpinBox" name="input_farm_rent">
+          <property name="maximum">
+           <double>99990000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0">
+         <widget class="QSpinBox" name="input_total_chicks">
+          <property name="maximum">
+           <number>999999999</number>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLabel" name="lbl_operating">
+          <property name="text">
+           <string>تكليق التشغيل </string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="0" colspan="2">
+         <widget class="QPushButton" name="btn_start_cycle">
+          <property name="text">
+           <string>بدء الدورة</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_4">
+       <attribute name="title">
+        <string>اسعار الاعلاف</string>
+       </attribute>
+       <layout class="QGridLayout" name="gridLayout_2">
+        <item row="0" column="0">
+         <widget class="QDoubleSpinBox" name="input_feed_badi">
+          <property name="maximum">
+           <double>99990000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLabel" name="label">
+          <property name="text">
+           <string>بادي (بداية الدورة)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QDoubleSpinBox" name="input_feed_nami">
+          <property name="maximum">
+           <double>99990000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLabel" name="label_2">
+          <property name="text">
+           <string>نامي (منتصف الدورة)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QDoubleSpinBox" name="input_finisher_price">
+          <property name="maximum">
+           <double>99990000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLabel" name="label_3">
+          <property name="text">
+           <string>ناهي (نهاية الدورة)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QDoubleSpinBox" name="input_daily_kg">
+          <property name="maximum">
+           <double>99990000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLabel" name="label_4">
+          <property name="text">
+           <string>متوسط الاستهلاك اليومي (كم) </string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0" colspan="2">
+         <widget class="QPushButton" name="btn_feed_next">
+          <property name="text">
+           <string>حفظ بيانات العلف </string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_3">
+       <attribute name="title">
+        <string>لوحة التحكم </string>
+       </attribute>
+       <widget class="QLabel" name="label_7">
+        <property name="geometry">
+         <rect>
+          <x>610</x>
+          <y>400</y>
+          <width>29</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>العزل</string>
+        </property>
+       </widget>
+       <widget class="QSpinBox" name="sb_quarantine_total">
+        <property name="geometry">
+         <rect>
+          <x>9</x>
+          <y>393</y>
+          <width>431</width>
+          <height>30</height>
+         </rect>
+        </property>
+        <property name="maximum">
+         <number>999999999</number>
+        </property>
+       </widget>
+       <widget class="QGroupBox" name="groupBox">
+        <property name="geometry">
+         <rect>
+          <x>9</x>
+          <y>9</y>
+          <width>431</width>
+          <height>361</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>تسجيل النافق</string>
+        </property>
+        <widget class="QSpinBox" name="sb_sick_mortality">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>118</y>
+           <width>103</width>
+           <height>30</height>
+          </rect>
+         </property>
+         <property name="maximum">
+          <number>999999999</number>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_5">
+         <property name="geometry">
+          <rect>
+           <x>322</x>
+           <y>118</y>
+           <width>35</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>مريض</string>
+         </property>
+        </widget>
+        <widget class="QSpinBox" name="sb_natural_mortality">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>246</y>
+           <width>103</width>
+           <height>30</height>
+          </rect>
+         </property>
+         <property name="maximum">
+          <number>999999999</number>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_6">
+         <property name="geometry">
+          <rect>
+           <x>322</x>
+           <y>246</y>
+           <width>38</width>
+           <height>17</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>طبيعي</string>
+         </property>
+        </widget>
+       </widget>
+       <widget class="QLabel" name="lbl_current_age">
+        <property name="geometry">
+         <rect>
+          <x>450</x>
+          <y>10</y>
+          <width>16</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>0</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_18">
+        <property name="geometry">
+         <rect>
+          <x>580</x>
+          <y>10</y>
+          <width>65</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>العمر الحالي</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="lbl_remaining_birds">
+        <property name="geometry">
+         <rect>
+          <x>450</x>
+          <y>190</y>
+          <width>16</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>0</string>
+        </property>
+       </widget>
+       <widget class="QLabel" name="label_20">
+        <property name="geometry">
+         <rect>
+          <x>570</x>
+          <y>180</y>
+          <width>79</width>
+          <height>17</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>الطيور المتبقية</string>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_5">
+       <attribute name="title">
+        <string>التحصينات</string>
+       </attribute>
+       <widget class="QTableWidget" name="vaccineTable">
+        <property name="geometry">
+         <rect>
+          <x>9</x>
+          <y>9</y>
+          <width>431</width>
+          <height>361</height>
+         </rect>
+        </property>
+        <attribute name="horizontalHeaderStretchLastSection">
+         <bool>true</bool>
+        </attribute>
+        <column>
+         <property name="text">
+          <string>اليوم</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>اسم التحصينة</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>الحالة</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>سعر التحصينة</string>
+         </property>
+        </column>
+       </widget>
+       <widget class="QGroupBox" name="groupBox_2">
+        <property name="geometry">
+         <rect>
+          <x>441</x>
+          <y>9</y>
+          <width>201</width>
+          <height>181</height>
+         </rect>
+        </property>
+        <property name="title">
+         <string>التحصينة الجديدة</string>
+        </property>
+        <layout class="QGridLayout" name="gridLayout_6">
+         <item row="0" column="0">
+          <widget class="QSpinBox" name="sb_vac_day">
+           <property name="maximum">
+            <number>999999999</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="label_13">
+           <property name="text">
+            <string>اليوم</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QDoubleSpinBox" name="sb_vac_cost">
+           <property name="maximum">
+            <double>100000000000000004764729344.000000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="label_15">
+           <property name="text">
+            <string>التكلفة</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLineEdit" name="txt_vac_name"/>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLabel" name="label_16">
+           <property name="text">
+            <string>اسم التحصينة</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0" colspan="2">
+          <widget class="QPushButton" name="btn_add_vaccine">
+           <property name="text">
+            <string>اضافة</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QPushButton" name="btn_remove_vaccine">
+        <property name="geometry">
+         <rect>
+          <x>30</x>
+          <y>380</y>
+          <width>401</width>
+          <height>39</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>تعديل</string>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="tab_2">
+       <attribute name="title">
+        <string>التقرير الختامي</string>
+       </attribute>
+       <layout class="QGridLayout" name="gridLayout_4">
+        <item row="0" column="0">
+         <widget class="QSpinBox" name="sb_final_weight">
+          <property name="maximum">
+           <number>999999999</number>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="3">
+         <widget class="QLabel" name="label_8">
+          <property name="text">
+           <string>ايجمالي وزن المبيعات (كم)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QSpinBox" name="sb_market_price">
+          <property name="maximum">
+           <number>999999999</number>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="3">
+         <widget class="QLabel" name="label_10">
+          <property name="text">
+           <string>سعر الكيلو</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="lbl_total_dead_count">
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLabel" name="label_12">
+          <property name="text">
+           <string>نسبة النافق خلال الدورة</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="2">
+         <widget class="QLabel" name="lbl_total_revenue">
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="3">
+         <widget class="QLabel" name="label_9">
+          <property name="enabled">
+           <bool>true</bool>
+          </property>
+          <property name="toolTip">
+           <string/>
+          </property>
+          <property name="text">
+           <string>اجمالي الايرادات</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="lbl_final_profit">
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLabel" name="label_14">
+          <property name="text">
+           <string>صافي الرابح</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="2">
+         <widget class="QLabel" name="lbl_total_costs">
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="3">
+         <widget class="QLabel" name="label_11">
+          <property name="text">
+           <string>اجمالي المصاريف</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0">
+         <widget class="QPushButton" name="btn_finish_cycle">
+          <property name="text">
+           <string>انهاء الدورة</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="2">
+         <widget class="QLabel" name="lbl_total_vac_cost">
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="3">
+         <widget class="QLabel" name="label_19">
+          <property name="text">
+           <string>اجمالي التحصينات</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>676</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
